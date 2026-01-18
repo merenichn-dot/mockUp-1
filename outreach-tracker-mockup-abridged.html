@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Done-For-You Outreach Mockup (Abridged)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background: #f0f2f5; 
+            padding: 40px; 
+            color: #1a1a1a; 
+        }
+        
+        .outreach-dashboard { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            overflow: hidden; 
+        }
+        
+        .dashboard-header { 
+            background: #1a1a1a; 
+            color: white; 
+            padding: 16px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .dashboard-title { font-size: 14px; font-weight: 600; }
+        .dashboard-meta { font-size: 11px; color: #888; margin-top: 2px; }
+        .dashboard-stats { display: flex; gap: 20px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 18px; font-weight: 700; }
+        .stat-label { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* Process Timeline - Compact */
+        .process-section {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 0;
+        }
+        
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+        
+        .step-dot svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+        
+        .step-dot.active {
+            background: #22c55e;
+        }
+        
+        .step-dot.pending {
+            background: #e5e7eb;
+        }
+        
+        .step-dot.pending svg {
+            fill: #9ca3af;
+        }
+        
+        .step-label {
+            font-size: 9px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        /* Summary Stats - Compact */
+        .summary-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 24px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        
+        .summary-number.green { color: #22c55e; }
+        .summary-number.amber { color: #f59e0b; }
+        
+        .summary-label {
+            font-size: 9px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Target Status - Compact with grey placeholders */
+        .status-section {
+            padding: 16px 24px;
+        }
+        
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .status-row:last-child {
+            border-bottom: none;
+        }
+        
+        .target-rank {
+            width: 22px;
+            height: 22px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .target-rank.gold {
+            background: linear-gradient(135deg, #b8860b 0%, #daa520 100%);
+        }
+        
+        .target-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .target-name-placeholder {
+            height: 10px;
+            width: 120px;
+            background: #e5e5e5;
+            border-radius: 2px;
+            margin-bottom: 4px;
+        }
+        
+        .target-activity-placeholder {
+            height: 8px;
+            width: 180px;
+            background: #f0f0f0;
+            border-radius: 2px;
+        }
+        
+        .outreach-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        
+        .outreach-replied {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .outreach-sent {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+        
+        .touch-indicator {
+            display: flex;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        
+        .touch-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #e5e7eb;
+        }
+        
+        .touch-dot.sent { background: #22c55e; }
+        .touch-dot.replied { background: #3b82f6; }
+        
+        .view-all { 
+            text-align: center; 
+            padding: 12px; 
+            color: #888; 
+            font-size: 11px; 
+            background: #fafafa; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="outreach-dashboard">
+    <div class="dashboard-header">
+        <div>
+            <div class="dashboard-title">Done-For-You Outreach</div>
+            <div class="dashboard-meta">Day 18 of 30</div>
+        </div>
+        <div class="dashboard-stats">
+            <div class="stat"><div class="stat-number">20</div><div class="stat-label">Targets</div></div>
+            <div class="stat"><div class="stat-number">52</div><div class="stat-label">Sent</div></div>
+            <div class="stat"><div class="stat-number">6</div><div class="stat-label">Replies</div></div>
+        </div>
+    </div>
+    
+    <!-- Process Timeline - Compact -->
+    <div class="process-section">
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-dot active">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="step-label">Playbook</div>
+            </div>
+            <div class="process-step">
+                <div class="step-dot active">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="step-label">Outreach</div>
+            </div>
+            <div class="process-step">
+                <div class="step-dot active">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="step-label">Follow-up 1</div>
+            </div>
+            <div class="process-step">
+                <div class="step-dot">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                </div>
+                <div class="step-label">Follow-up 2</div>
+            </div>
+            <div class="process-step">
+                <div class="step-dot pending">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                </div>
+                <div class="step-label">Handover</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Summary Stats - Compact -->
+    <div class="summary-bar">
+        <div class="summary-item">
+            <div class="summary-number green">6</div>
+            <div class="summary-label">Replied</div>
+        </div>
+        <div class="summary-item">
+            <div class="summary-number amber">52</div>
+            <div class="summary-label">Sent</div>
+        </div>
+        <div class="summary-item">
+            <div class="summary-number">30%</div>
+            <div class="summary-label">Reply Rate</div>
+        </div>
+        <div class="summary-item">
+            <div class="summary-number">55%</div>
+            <div class="summary-label">Open Rate</div>
+        </div>
+    </div>
+    
+    <!-- Target Status - Compact with grey placeholders -->
+    <div class="status-section">
+        <div class="status-row">
+            <div class="target-rank gold">1</div>
+            <div class="target-info">
+                <div class="target-name-placeholder"></div>
+                <div class="target-activity-placeholder"></div>
+            </div>
+            <span class="outreach-status outreach-sent">● Sent</span>
+            <div class="touch-indicator">
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot"></div>
+            </div>
+        </div>
+        <div class="status-row">
+            <div class="target-rank gold">2</div>
+            <div class="target-info">
+                <div class="target-name-placeholder" style="width: 140px;"></div>
+                <div class="target-activity-placeholder" style="width: 160px;"></div>
+            </div>
+            <span class="outreach-status outreach-replied">● Replied</span>
+            <div class="touch-indicator">
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot replied"></div>
+            </div>
+        </div>
+        <div class="status-row">
+            <div class="target-rank gold">3</div>
+            <div class="target-info">
+                <div class="target-name-placeholder" style="width: 100px;"></div>
+                <div class="target-activity-placeholder" style="width: 200px;"></div>
+            </div>
+            <span class="outreach-status outreach-sent">● Sent</span>
+            <div class="touch-indicator">
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot"></div>
+            </div>
+        </div>
+        <div class="status-row">
+            <div class="target-rank gold">4</div>
+            <div class="target-info">
+                <div class="target-name-placeholder" style="width: 130px;"></div>
+                <div class="target-activity-placeholder" style="width: 170px;"></div>
+            </div>
+            <span class="outreach-status outreach-replied">● Replied</span>
+            <div class="touch-indicator">
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot replied"></div>
+                <div class="touch-dot"></div>
+                <div class="touch-dot"></div>
+            </div>
+        </div>
+        <div class="status-row">
+            <div class="target-rank">5</div>
+            <div class="target-info">
+                <div class="target-name-placeholder" style="width: 110px;"></div>
+                <div class="target-activity-placeholder" style="width: 150px;"></div>
+            </div>
+            <span class="outreach-status outreach-replied">● Replied</span>
+            <div class="touch-indicator">
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot replied"></div>
+                <div class="touch-dot"></div>
+            </div>
+        </div>
+        <div class="status-row">
+            <div class="target-rank">6</div>
+            <div class="target-info">
+                <div class="target-name-placeholder" style="width: 125px;"></div>
+                <div class="target-activity-placeholder" style="width: 185px;"></div>
+            </div>
+            <span class="outreach-status outreach-replied">● Replied</span>
+            <div class="touch-indicator">
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot sent"></div>
+                <div class="touch-dot replied"></div>
+                <div class="touch-dot"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="view-all">
+        Showing 6 of 20 targets
+    </div>
+</div>
+
+</body>
+</html>
